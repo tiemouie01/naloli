@@ -1,0 +1,21 @@
+[project]
+name = "naloli"
+version = "0.1.0"
+license = "Apache-2.0"
+readme = "README.md"
+description = "Local duplicate record and photo checks for field programmes"
+requires-python = ">=3.12"
+dependencies = ["pillow>=11", "rapidfuzz>=3.10"]
+
+[project.scripts]
+naloli = "naloli.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
