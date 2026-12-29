@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a new detector, CLI option, or documentation improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy reminder:** Describe use cases generically without real programme data, identifiers, or operational policies.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What limitation or review need does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, CLI interface, or evidence format you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and trade-offs
+      description: Any false-positive, performance, or privacy considerations to keep in mind?
+    validations:
+      required: false

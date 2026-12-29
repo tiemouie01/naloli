@@ -2,16 +2,48 @@
 name = "naloli"
 version = "0.1.0"
 license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 readme = "README.md"
 description = "Local duplicate record and photo checks for field programmes"
 requires-python = ">=3.12"
+authors = [{ name = "Timothy Miamba" }]
+keywords = [
+    "duplicate-detection",
+    "record-linkage",
+    "field-data",
+    "image-hashing",
+    "cli",
+    "csv",
+    "privacy",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Utilities",
+]
 dependencies = ["pillow>=11", "rapidfuzz>=3.10"]
+
+[project.urls]
+Homepage = "https://github.com/tiemouie01/naloli"
+Documentation = "https://tiemouie01.github.io/naloli/"
+Repository = "https://github.com/tiemouie01/naloli"
+Issues = "https://github.com/tiemouie01/naloli/issues"
+Changelog = "https://github.com/tiemouie01/naloli/blob/main/CHANGELOG.md"
 
 [project.scripts]
 naloli = "naloli.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.11"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.6"]
 
 [build-system]
 requires = ["uv_build>=0.9,<1"]

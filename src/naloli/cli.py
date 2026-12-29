@@ -5,7 +5,9 @@ import csv
 import json
 import os
 from collections import Counter, defaultdict
+from collections.abc import Sequence
 from hashlib import sha256
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -15,6 +17,13 @@ from .matching import photo_candidates, record_candidates
 
 RECORDS = ("id", "kind", "name", "group_id", "area_id", "phone")
 PHOTOS = ("event_id", "subject_id", "role", "path")
+
+
+def _package_version() -> str:
+    try:
+        return version("naloli")
+    except PackageNotFoundError:  # pragma: no cover
+        return "0.1.0"
 
 
 def rows(path, columns, required):
@@ -97,16 +106,53 @@ def demo():
         return run(folder, folder / "output", folder)
 
 
-def main():
+def main(argv: Sequence[str] | None = None):
     os.umask(0o077)
-    parser = argparse.ArgumentParser(prog="naloli")
+    parser = argparse.ArgumentParser(
+        prog="naloli",
+        description=(
+            "Run local duplicate checks on field records and inspection photos. "
+            "Produces review candidates with evidence without modifying source data."
+        ),
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {_package_version()}",
+    )
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("demo")
-    analyze = commands.add_parser("run")
-    analyze.add_argument("source", type=Path)
-    analyze.add_argument("output", type=Path)
-    analyze.add_argument("--images", type=Path)
-    args = parser.parse_args()
+    commands.add_parser(
+        "demo",
+        help="Run a self-contained synthetic demo in a temporary directory",
+        description=(
+            "Generate three fictional sites and two identical-pixel photos with distinct "
+            "metadata in a temporary directory, run duplicate checks, and print the summary."
+        ),
+    )
+    analyze = commands.add_parser(
+        "run",
+        help="Check a local CSV export directory and write findings to a new output directory",
+        description=(
+            "Read records.csv and photos.csv from SOURCE, optionally verify referenced images "
+            "under --images, and write findings.jsonl and summary.json to a fresh OUTPUT directory."
+        ),
+    )
+    analyze.add_argument(
+        "source",
+        type=Path,
+        help="Directory containing UTF-8 records.csv and photos.csv files",
+    )
+    analyze.add_argument(
+        "output",
+        type=Path,
+        help="Path to a new output directory (must not already exist)",
+    )
+    analyze.add_argument(
+        "--images",
+        type=Path,
+        help="Optional root directory for relative image paths referenced in photos.csv",
+    )
+    args = parser.parse_args(argv)
     try:
         summary = demo() if args.command == "demo" else run(args.source, args.output, args.images)
     except FileExistsError:

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://tiemouie01.github.io/naloli/
+    about: Read guides, input/output schemas, and detector specifications.
+  - name: Security Vulnerability
+    url: https://github.com/tiemouie01/naloli/security/advisories/new
+    about: Report security issues privately instead of opening a public issue.

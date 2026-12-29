@@ -5,7 +5,8 @@ from collections import Counter, defaultdict
 import pytest
 from PIL import Image
 
-from naloli.cli import PHOTOS, RECORDS, demo, run
+from naloli import __version__
+from naloli.cli import PHOTOS, RECORDS, demo, main, run
 from naloli.matching import fingerprint, photo_candidates, record_candidates
 
 
@@ -97,3 +98,28 @@ def test_outputs_and_validation(tmp_path):
         csv.writer(f).writerow(("extra", "absent", "role", ""))
     with pytest.raises(ValueError, match="unknown subject"):
         run(tmp_path, tmp_path / "other")
+
+
+def test_exif_orientation_normalization(tmp_path):
+    base = Image.new("RGB", (2, 4), "white")
+    base.putpixel((0, 0), (200, 40, 20))
+    base.save(tmp_path / "upright.png")
+
+    rotated = base.rotate(90, expand=True)
+    exif = Image.Exif()
+    exif[274] = 6  # EXIF Orientation: Rotate 90 CW to restore upright view
+    rotated.save(tmp_path / "rotated.png", exif=exif)
+
+    assert fingerprint(tmp_path, "upright.png") == fingerprint(tmp_path, "rotated.png")
+
+
+def test_cli_version_and_demo(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
+    assert f"naloli {__version__}" in capsys.readouterr().out
+
+    main(["demo"])
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["version"] == 1
+    assert payload["unique_pairs"] == {"site": 1, "identical_pixels": 1}
