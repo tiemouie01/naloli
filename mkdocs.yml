@@ -1,0 +1,73 @@
+site_name: Naloli
+site_description: Local duplicate record and photo checks for field programmes
+site_url: https://tiemouie01.github.io/naloli/
+repo_name: tiemouie01/naloli
+repo_url: https://github.com/tiemouie01/naloli
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Timothy Miamba
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quickstart: getting-started/quickstart.md
+  - Guides:
+      - Input Format: guides/input-format.md
+      - Output Format: guides/output-format.md
+      - Detectors & Limits: guides/detectors.md
+      - Privacy & Security: guides/privacy-and-security.md
+      - Integration Patterns: guides/integration-patterns.md
+  - Reference:
+      - CLI Reference: reference/cli.md
+      - Python API: reference/python-api.md
+  - Project:
+      - Contributing: contributing.md
+      - Changelog: changelog.md
